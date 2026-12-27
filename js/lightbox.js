@@ -1,10 +1,10 @@
 /**
- * Notifox - Screenshot Lightbox Modal
+ * Pingvory - Screenshot Lightbox Modal
  * Provides full-screen previews, touch swipe support, and keyboard navigation.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const config = window.NOTIFOX_CONFIG;
+  const config = window.PINGVORY_CONFIG;
   const modal = document.getElementById("screenshotModal");
   if (!modal || !config || !Array.isArray(config.screenshots)) return;
 
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const item = config.screenshots[currentIndex];
     
     // Determine path prefix based on directory depth
-    const isSubpage = window.location.pathname.includes("/pages/");
+    const isSubpage = window.location.pathname.toLowerCase().includes("/pages/");
     const src = isSubpage ? `../${item.src}` : item.src;
 
     modalImg.src = src;

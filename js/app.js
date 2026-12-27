@@ -1,12 +1,12 @@
 /**
- * Notifox - Core Application Logic
+ * Pingvory - Core Application Logic
  * Hydrates UI from config.js, manages dynamic download handlers, and maintains SEO attributes.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const config = window.NOTIFOX_CONFIG;
+  const config = window.PINGVORY_CONFIG;
   if (!config) {
-    console.warn("NOTIFOX_CONFIG not loaded.");
+    console.warn("PINGVORY_CONFIG not loaded.");
     return;
   }
 
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-config-src]").forEach(img => {
     const key = img.getAttribute("data-config-src");
     if (config[key]) {
-      const isSubpage = window.location.pathname.includes("/pages/");
+      const isSubpage = window.location.pathname.toLowerCase().includes("/pages/");
       const path = isSubpage ? `../${config[key]}` : config[key];
       img.setAttribute("src", path);
     }
@@ -41,21 +41,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = a.getAttribute("data-config-email");
     const email = config[key] || config.contactEmail;
     if (email) {
-      a.setAttribute("href", `mailto:${email}?subject=Notifox%20Inquiry`);
+      a.setAttribute("href", `mailto:${email}?subject=Pingvory%20Inquiry`);
     }
   });
 
   // 5. Centralized Download Buttons Management
   const downloadButtons = document.querySelectorAll("[data-download-btn]");
   downloadButtons.forEach(btn => {
-    btn.setAttribute("href", config.downloadUrl);
+    btn.setAttribute("href", config.downloadUrl || "#");
+    if (!config.downloadUrl) btn.setAttribute("aria-disabled", "true");
     btn.setAttribute("target", "_blank");
     btn.setAttribute("rel", "noopener noreferrer");
 
     btn.addEventListener("click", (e) => {
       if (!config.downloadUrl || config.downloadUrl.includes("YOUR_FILE_ID_HERE")) {
         e.preventDefault();
-        alert("The APK download link is currently being finalized. Please update downloadUrl in config.js.");
+        alert("The Pingvory APK is being prepared. Please check back after release.");
       }
     });
   });

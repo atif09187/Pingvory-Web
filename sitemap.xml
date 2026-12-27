@@ -8,13 +8,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://notifox1.vercel.app/pages/privacy.html</loc>
+    <loc>https://notifox1.vercel.app/Pages/privacy.html</loc>
     <lastmod>2025-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://notifox1.vercel.app/pages/contact.html</loc>
+    <loc>https://notifox1.vercel.app/Pages/contact.html</loc>
     <lastmod>2025-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
